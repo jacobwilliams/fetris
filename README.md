@@ -53,3 +53,7 @@ The high score is saved between sessions.
 | [src/fetris_game.f90](src/fetris_game.f90) | the game rules: board, pieces, rotation with wall kicks, gravity, lock delay, line clears, scoring, hold, piece queue. No GUI code, so it can be tested on its own. |
 | [app/main.f90](app/main.f90) | the window: drawing with `QPainter`, keyboard input, the frame timer, menus, saved high score |
 | [test/test_game.f90](test/test_game.f90) | tests of the game rules |
+
+## See also
+
+* [tetran](https://github.com/lewisjb/tetran): Tetris-style game written in FORTRAN-95
