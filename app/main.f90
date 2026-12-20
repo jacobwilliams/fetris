@@ -66,7 +66,8 @@ contains
         type(QAction) :: new_action, quit_action, controls_action
 
         ui%settings = QSettings()
-        ui%best = ui%settings%intValue('highScore', 0)
+        ! (the screenshot is the same on every machine: no saved high score)
+        if (.not. allocated(ui%screenshot)) ui%best = ui%settings%intValue('highScore', 0)
 
         ui%window = QMainWindow()
         call ui%window%setWindowTitle('Fetris')

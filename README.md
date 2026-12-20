@@ -3,6 +3,8 @@
 A falling-block puzzle game written in modern Fortran, with a Qt 6 GUI through
 [qt-fortran](https://github.com/jacobwilliams/qt-fortran).
 
+![fetris](media/screenshot.png)
+
 ## Building and running
 
 All the tools (gfortran, fpm, Qt 6, a C++ compiler, pkg-config, Python) come
@@ -17,7 +19,12 @@ pixi run test      # run the tests (headless)
 
 `pixi run run --screenshot shot.png` plays a short scripted opening, saves an
 image of the window and exits (add `QT_QPA_PLATFORM=offscreen` to do it
-without a display).
+without a display). That is how [media/screenshot.png](media/screenshot.png) is
+made:
+
+```sh
+QT_QPA_PLATFORM=offscreen pixi run run --screenshot "$PWD/media/screenshot.png"
+```
 
 The build tasks go through qt-fortran's helper script
 (`build/dependencies/qt-fortran/tools/fpm_qt.py`), which gives fpm the C++
