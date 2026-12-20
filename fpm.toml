@@ -1,0 +1,21 @@
+name = "fetris"
+author = "Jacob Williams"
+maintainer = "Jacob Williams"
+copyright = "Copyright (c) 2026Jacob Williams"
+license = "BSD-3-Clause"
+description = "Tetris, but Fortran"
+homepage = "https://github.com/jacobwilliams/fetris"
+
+[build]
+auto-executables = true
+auto-examples = true
+auto-tests = true
+
+[library]
+source-dir = "src"
+
+[install]
+library = true
+
+[dependencies]
+qt-fortran = { git = "https://github.com/jacobwilliams/qt-fortran.git" }

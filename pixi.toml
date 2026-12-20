@@ -8,3 +8,34 @@ version = "0.1.0"
 [dependencies]
 gfortran = ">=16.2.0,<16.3"
 fpm = ">=0.14.0,<0.15"
+# Qt 6 for the GUI (qt-fortran's C++ shim is compiled and linked against it)
+qt6-main = ">=6.8,<7"
+# python runs qt-fortran's build helper (tools/fpm_qt.py)
+python = ">=3.12"
+
+[target.unix.dependencies]
+pkg-config = ">=0.29.2,<0.30"
+
+# C++ compiler for qt-fortran's shim. On Linux, g++ must match gfortran's GCC
+# version (cxx-compiler pins an older gxx); elsewhere cxx-compiler gives clang++.
+[target.linux.dependencies]
+gxx = ">=16.2.0,<16.3"
+# GL headers included by Qt's OpenGL headers (macOS and Windows have them in the SDK)
+libgl-devel = "*"
+
+[target.osx.dependencies]
+cxx-compiler = ">=2.0.0,<3"
+
+# windows: conda-forge Qt is MSVC-built, so the shim is built with clang++ (MSVC target)
+[target.win.dependencies]
+cxx-compiler = ">=2.0.0,<3"
+clangxx = "*"
+
+[tasks]
+# fetch qt-fortran (and other fpm dependencies) into build/dependencies
+fetch = "fpm update"
+# qt-fortran's helper supplies the C++ compiler, Qt include/lib flags and rpath to fpm
+build = { cmd = "python build/dependencies/qt-fortran/tools/fpm_qt.py build", depends-on = ["fetch"] }
+# extra arguments go to the program, e.g. `pixi run run --screenshot shot.png`
+run = { cmd = "python build/dependencies/qt-fortran/tools/fpm_qt.py run --", depends-on = ["fetch"] }
+test = { cmd = "python build/dependencies/qt-fortran/tools/fpm_qt.py test", depends-on = ["fetch"], env = { QT_QPA_PLATFORM = "offscreen" } }

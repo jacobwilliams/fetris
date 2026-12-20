@@ -1,0 +1,4 @@
+# fpm build output and fetched dependencies
+build/
+# pixi environments
+.pixi/
