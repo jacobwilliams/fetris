@@ -57,3 +57,4 @@ The high score is saved between sessions.
 ## See also
 
 * [tetran](https://github.com/lewisjb/tetran): Tetris-style game written in FORTRAN-95
+* [blocktran](https://github.com/fortran-gaming/blocktran): Falling-block object-oriented Fortran game, resizable playfield
